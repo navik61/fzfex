@@ -1,12 +1,14 @@
 # fzf – rozšířené použití a nejlepší tipy
 
-> Psáno pro **fzf 0.75**, **zsh**, Arch Linux. Počítá s nástroji, které už máš: `fd`, `rg`, `bat`, `eza`, `delta`, `zoxide`, `tmux`, `fzf-tab`.
+> Psáno pro **fzf 0.75**, **zsh**, Arch Linux. Počítá s nástroji, které už máš:
+> `fd`, `rg`, `bat`, `eza`, `delta`, `zoxide`, `tmux`, `fzf-tab`.
 
 ---
 
 ## 1. Základ: vyhledávací syntaxe (to, co lidé nejčastěji neznají)
 
-Do promptu fzf můžeš psát víc výrazů oddělených mezerou – všechny musí platit (AND).
+Do promptu fzf můžeš psát víc výrazů oddělených mezerou – všechny musí platit
+(AND).
 
 | Zápis      | Význam                                   | Příklad              |
 |------------|------------------------------------------|----------------------|
@@ -26,8 +28,10 @@ Užitečné přepínače:
 
 - `-e` / `--exact` – výchozí exact režim (fuzzy pak zapneš apostrofem).
 - `-i` / `+i` – vynutit case-insensitive / sensitive (výchozí je „smart case“).
-- `--scheme=path` – lepší skórování pro cesty (fd/find výstup), `--scheme=history` pro historii.
-- `--tiebreak=begin,length` – při shodném skóre preferuj kratší / dřívější shodu.
+- `--scheme=path` – lepší skórování pro cesty (fd/find výstup),
+  `--scheme=history` pro historii.
+- `--tiebreak=begin,length` – při shodném skóre preferuj kratší / dřívější
+  shodu.
 
 ---
 
@@ -49,7 +53,8 @@ Vlastní bindingy přidáš přes `--bind` (viz sekce 4).
 
 ## 3. Globální konfigurace (`~/.zshrc`)
 
-Momentálně máš jen `source /usr/share/fzf/key-bindings.zsh` bez proměnných. Tohle je doporučený základ:
+Momentálně máš jen `source /usr/share/fzf/key-bindings.zsh` bez proměnných.
+Tohle je doporučený základ:
 
 ```zsh
 # --- Zdroj souborů: fd je rychlejší než find a respektuje .gitignore ---
@@ -98,7 +103,9 @@ Místo `source /usr/share/fzf/key-bindings.zsh` lze použít (od 0.48):
 source <(fzf --zsh)   # key-bindings + completion najednou
 ```
 
-> Pozor: ty používáš **fzf-tab**, který přebírá `Tab`. `fzf --zsh` přidá i `**<Tab>` completion – obvykle to s fzf-tab koexistuje, ale pokud by se praly, nech jen `key-bindings.zsh` jako teď.
+> Pozor: ty používáš **fzf-tab**, který přebírá `Tab`. `fzf --zsh` přidá i
+> `**<Tab>` completion – obvykle to s fzf-tab koexistuje, ale pokud by se praly,
+> nech jen `key-bindings.zsh` jako teď.
 
 ### Bonus: `**<Tab>` completion (pokud ji zapneš)
 
@@ -144,7 +151,8 @@ Syntaxe: `--bind 'KLÁVESA_NEBO_UDÁLOST:akce1+akce2'`
 
 ### Události (místo kláves)
 
-`start`, `load`, `change` (změna dotazu), `focus` (změna vybraného řádku), `result`, `one` (zbyl jen 1 výsledek), `zero` (žádný), `resize`.
+`start`, `load`, `change` (změna dotazu), `focus` (změna vybraného řádku),
+`result`, `one` (zbyl jen 1 výsledek), `zero` (žádný), `resize`.
 
 ```zsh
 # Když zbyde jediný výsledek, rovnou ho vyber
@@ -185,7 +193,8 @@ ps -eo pid,user,%cpu,cmd --sort=-%cpu \
 
 ### 6.1 Interaktivní ripgrep (live grep jako v IDE)
 
-Hledá **rg** při každém stisku klávesy, fzf jen zobrazuje. `Enter` otevře soubor v nvim na správném řádku.
+Hledá **rg** při každém stisku klávesy, fzf jen zobrazuje. `Enter` otevře soubor
+v nvim na správném řádku.
 
 ```zsh
 rgl() {
@@ -284,7 +293,8 @@ gaf() {
 }
 ```
 
-> Pro git existuje i hotový projekt **junegunn/fzf-git.sh** (Ctrl-G Ctrl-F soubory, Ctrl-G Ctrl-B větve, Ctrl-G Ctrl-H commity…). Stojí za vyzkoušení.
+> Pro git existuje i hotový projekt **junegunn/fzf-git.sh** (Ctrl-G Ctrl-F
+> soubory, Ctrl-G Ctrl-B větve, Ctrl-G Ctrl-H commity…). Stojí za vyzkoušení.
 
 ### 6.7 Procesy (s live reloadem)
 
@@ -346,7 +356,8 @@ falias() {
 }
 ```
 
-> `print -z` vloží text do bufferu zsh – příkaz nevykoná, jen připraví k editaci. Skvělé i pro tvůj `pprf` (soubor použitých příkazů):
+> `print -z` vloží text do bufferu zsh – příkaz nevykoná, jen připraví k
+> editaci. Skvělé i pro tvůj `pprf` (soubor použitých příkazů):
 >
 > ```zsh
 > pprf() { print -z -- "$(fzf --tac --no-sort < ~/Documents/Soubory/pouzite_prikazy)" }
@@ -477,7 +488,8 @@ fd | fzf --filter 'config .toml$'   # vypíše shody a skončí – jako chytrý
 
 ### Náhled obrázků
 
-`fzf` umí v preview zobrazit obrázky (kitty / sixel / iTerm2 protokol). Použij přibalený skript:
+`fzf` umí v preview zobrazit obrázky (kitty / sixel / iTerm2 protokol). Použij
+přibalený skript:
 
 ```zsh
 fzf --preview '/usr/share/fzf/fzf-preview.sh {}'
@@ -489,7 +501,8 @@ Funguje v kitty, WezTerm, Ghostty, foot (sixel) – jinak spadne na `chafa`.
 
 - `--no-sort` u už seřazených dat (historie, log).
 - `--algo=v1` – rychlejší, méně přesný algoritmus.
-- Zdroj omez rovnou ve `fd` (`--exclude`, `--max-depth`) místo filtrování ve fzf.
+- Zdroj omez rovnou ve `fd` (`--exclude`, `--max-depth`) místo filtrování ve
+  fzf.
 - `--walker-skip` u vestavěného walkeru (když není `FZF_DEFAULT_COMMAND`).
 
 ---
@@ -513,7 +526,8 @@ Funguje v kitty, WezTerm, Ghostty, foot (sixel) – jinak spadne na `chafa`.
 ### Zdroje
 
 - `man fzf` – úplný seznam akcí, událostí a voleb (pro tvou verzi 0.75)
-- https://github.com/junegunn/fzf/blob/master/ADVANCED.md – pokročilé příklady od autora
+- https://github.com/junegunn/fzf/blob/master/ADVANCED.md – pokročilé příklady
+  od autora
 - https://github.com/junegunn/fzf/wiki/examples – stovky hotových funkcí
 - https://github.com/junegunn/fzf-git.sh – git integrace
 - https://github.com/Aloxaf/fzf-tab/wiki – konfigurace fzf-tab
